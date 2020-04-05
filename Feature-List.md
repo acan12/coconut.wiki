@@ -5,7 +5,9 @@
    just override layout id [R.layout.dialog_alert_network_noconnection]
 ```
 **2. Using custom font**
-`xxxx`
+```aidl
+   define your font assets file under `assets/fonts`
+```
 ```aidl
     
     App.java:
