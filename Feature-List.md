@@ -2,7 +2,7 @@
 
 **1. run AlertInternetConnection Dialog , if internet lost connection**
 ```
-   just override layout id [R.layout.dialog_alert_network_noconnection]
+   Just override layout > R.layout.dialog_alert_network_noconnection , with your own
 ```
 **2. Using custom font**
 ```aidl
