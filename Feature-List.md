@@ -6,20 +6,17 @@
 ```
 **2. Using custom font**
 ```aidl
-   define your font assets file under `assets/fonts`
-```
-```aidl
+    * Put your font assets files under "assets/fonts"
+    * write code into your App file:
+        setupDefaultFont("fonts/<your_font_file_name_with_extention>");
     
-    App.java:
-        setupDefaultFont("fonts/SF-Pro-Display-Black.otf");
-    
-    styles.xml:
+    * styles.xml:
         <style name="CustomFontType" parent="android:TextAppearance">
             <!-- Custom Attr-->
             <item name="fontPath">fonts/custom_font.ttf</item>
         </style>
         
-     in TextView : 
+    * in TextView : 
         android:textAppearance="@style/CustomFontType"
 ```
 
