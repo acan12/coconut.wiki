@@ -1,8 +1,61 @@
 # Feature List:
 
-**1. Use CoconutAlertNetworkNoConnectionDialog Dialog , if internet lost connection**
+**1. Use CoconutAlertInternetNoConnectionDialog Dialog , if internet lost connection**
 
-&nbsp;&nbsp;&nbsp;&nbsp;Just override layout `R.layout.dialog_alert_network_noconnection`
+> Just override layout `R.layout.dialog_coconut_alert_internet_noconnection`
+```xml
+[dialog_coconut_alert_internet_noconnection.xml]
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingTop="100dp"
+
+        android:paddingRight="50dp"
+        android:paddingLeft="50dp"
+        android:orientation="vertical"
+        android:background="@drawable/rounded_white_bg">
+
+        <app.beelabs.com.codebase.component.spinkit.CoconutSpinKitView
+            style="@style/SpinKitView.CubeGrid"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            app:SpinKit_Color="@color/color_red"
+            android:layout_centerHorizontal="true" />
+
+        <TextView
+            android:id="@+id/coconut_spinkit_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_centerHorizontal="true"
+            android:text="@string/coconut_internet_fail_message"
+            android:textColor="@color/color_red" />
+
+        <Button
+            android:id="@+id/close_dialog"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Reconnect Again"
+            android:drawablePadding="5dp"
+            android:textAllCaps="false"
+            android:layout_marginTop="50dp"
+            android:padding="20dp"
+            android:textColor="#8c8c8c"
+            android:background="@android:color/transparent" />
+    </LinearLayout>
+
+</LinearLayout>
+```
 
 **2. Using custom font**
 
@@ -13,7 +66,7 @@
     setupDefaultFont("fonts/<YOUR_FONT_FILENAME_WITH_EXTENTION>");
   ```
     
-* styles.xml:
+* In styles.xml:
   ```xml
   <style name="CustomFontType" parent="android:TextAppearance">
 
@@ -22,7 +75,7 @@
   </style>
   ```
         
-* In TextView : 
+* In TextView: 
   ```xml
   <TextView
     ...
@@ -31,6 +84,7 @@
   ```
 
 **3. Custom timeout http request**
+> App.java
 ```java
     // TIMEOUT_SHORT_INSECOND (default)= 15 Seconds
     // TIMEOUT_LONG_INSECOND = 120 Seconds
@@ -47,7 +101,8 @@
 ```
 
 **4. Color resources loading dialog layout**
-```xml
+> styles.xml
+```xml 
     // custom style color background , update color hex in color.xml
     <color name="colorCoconut_background_dialog">#CCFFFFFF</color> 
     <color name="colorCoconut_text_dialog">#fff</color>
@@ -58,8 +113,7 @@
 **5. Use Api Loading Dialog**
 > [deprecated]
 ```java
-    
-    showApiCustomProgressDialog(App.getAppComponent(), BasePresenter.getInstance(this, new ResourcePresenter(this)        {
+    showApiCustomProgressDialog(App.getAppComponent(), BasePresenter.getInstance(this, new ResourcePresenter(this)           {
         @Override
         public void call() {
             getSource();
@@ -69,7 +123,7 @@
 
 > Write in presenter
 ```java
-    // RXObserver use specific type of view layout
+    // RxObserver use specific type of view layout
     // 1. DEFAULT
     // 2. SPINKIT
     // write in Presenter layer
@@ -116,7 +170,7 @@
 ```java
     showFragment(<OBJECT_OF_FRAGMENT, 
        <RESOURCE_ID_FOR_PUT_FRAGMENT_IN_PARENT_VIEW>, 
-       <IS _USE_FRAGMENT_BACKSTACK>. );
+       <IS_USE_FRAGMENT_BACKSTACK> );
 ```
 
 **7. Implementation RxTimer**
@@ -143,11 +197,14 @@
 
 **10. Support custom OkHTTPClient interceptor**
 ```java
-    Retrofit retrofit = new Retrofit.Builder()
-                .baseUrl(apiDomain)
-                .addConverterFactory(JacksonConverterFactory.create())
-                .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
-                .client(getHttpClient(allowUntrusted, timeout, true, new Interceptor[]{
-                        new RSAInterceptor()}))
-                .build();
+   synchronized private static ApiService initApiDomain() {
+        return (ApiService) getInstance()
+                .setupApiDomain(IConfig.API_BASE_URL, App.getAppComponent(),
+                        ApiService.class,
+                        true,
+                        app.beelabs.com.codebase.IConfig.TIMEOUT_SHORT_INSECOND, BuildConfig.IS_DEBUG,
+                        new Interceptor[]{
+                                new RSAInterceptor()});
+
+    }
 ```
