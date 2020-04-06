@@ -1,24 +1,24 @@
 `Extention feature:`
 
-**1. run AlertInternetConnection Dialog , if internet lost connection**
-```
-   Just override layout > R.layout.dialog_alert_network_noconnection , with your own
-```
+**1. Use CoconutAlertNetworkNoConnectionDialog Dialog , if internet lost connection**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Just override layout `R.layout.dialog_alert_network_noconnection`
+
 **2. Using custom font**
-```aidl
-    * Put your font assets files under "assets/fonts"
-    * write code into your App file:
+
+    Put your font assets files under `assets/fonts`
+    write code into your App file:
         setupDefaultFont("fonts/<your_font_file_name_with_extention>");
     
-    * styles.xml:
+    styles.xml:
         <style name="CustomFontType" parent="android:TextAppearance">
             <!-- Custom Attr-->
             <item name="fontPath">fonts/custom_font.ttf</item>
         </style>
         
-    * in TextView : 
+    In TextView : 
         android:textAppearance="@style/CustomFontType"
-```
+
 
 **3. Custom timeout http request**
 ```aidl
