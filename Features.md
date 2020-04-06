@@ -121,13 +121,16 @@
     }), "Updating...");
 ```
 
-> Write in presenter
+> Write codes
 ```java
+    ////// [UI]
+    new ResourcePresenter(this).getSourceRX("Ambil Data", RxObserver.DialogTypeEnum.SPINKIT);
+
+    ////// [Presenter]
     // RxObserver use specific type of view layout
     // 1. DEFAULT
     // 2. SPINKIT
     // write in Presenter layer
-      
     new ResourceDao(this).getSourceRXDAO()
        .subscribe(new RxObserver<ProfileResponseModel>(imv, messageLoading) { ... }
        .setDialogType(RxObserver.DialogTypeEnum.SPINKIT)
