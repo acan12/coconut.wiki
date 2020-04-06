@@ -1,5 +1,3 @@
-# Feature List:
-
 **1. Use CoconutAlertInternetNoConnectionDialog Dialog , if internet lost connection**
 
 > Just override layout `R.layout.dialog_coconut_alert_internet_noconnection`
