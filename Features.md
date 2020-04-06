@@ -1,4 +1,4 @@
-`Extention feature:`
+# Feature List:
 
 **1. Use CoconutAlertNetworkNoConnectionDialog Dialog , if internet lost connection**
 
@@ -6,30 +6,48 @@
 
 **2. Using custom font**
 
-    Put your font assets files under `assets/fonts`
-    write code into your App file:
-        setupDefaultFont("fonts/<your_font_file_name_with_extention>");
+* Put your font assets files under `assets/fonts`
+* Setup default font:
+  ```java
+  [App.java]
+    setupDefaultFont("fonts/<YOUR_FONT_FILENAME_WITH_EXTENTION>");
+  ```
     
-    styles.xml:
-        <style name="CustomFontType" parent="android:TextAppearance">
-            <!-- Custom Attr-->
-            <item name="fontPath">fonts/custom_font.ttf</item>
-        </style>
-        
-    In TextView : 
-        android:textAppearance="@style/CustomFontType"
+* styles.xml:
+  ```xml
+  <style name="CustomFontType" parent="android:TextAppearance">
 
+      <!-- Custom Attribute -->
+      <item name="fontPath">fonts/custom_font.ttf</item>
+  </style>
+  ```
+        
+* In TextView : 
+  ```xml
+  <TextView
+    ...
+    android:textAppearance="@style/CustomFontType"
+   />
+  ```
 
 **3. Custom timeout http request**
-```aidl
+```java
     // TIMEOUT_SHORT_INSECOND (default)= 15 Seconds
     // TIMEOUT_LONG_INSECOND = 120 Seconds
-    getInstance().setupApi(App.getAppComponent(), ApiService.class, false, app.beelabs.com.codebase.IConfig.TIMEOUT_LONG_INSECOND);
+   synchronized private static ApiService initApiDomain() {
+        return (ApiService) getInstance()
+                .setupApiDomain(IConfig.API_BASE_URL, App.getAppComponent(),
+                        ApiService.class,
+                        true, // allowUntrusted
+                        app.beelabs.com.codebase.IConfig.TIMEOUT_SHORT_INSECOND, // timeout
+                        BuildConfig.IS_DEBUG,  // activate logging track 
+                        true // enableEncryptedRSA );
 
+    }
 ```
 
-**4. Style Loading dialog layout**
-```aidl
+**4. Color resources loading dialog layout**
+```xml
     // custom style color background , update color hex in color.xml
     <color name="colorCoconut_background_dialog">#CCFFFFFF</color> 
     <color name="colorCoconut_text_dialog">#fff</color>
@@ -37,32 +55,31 @@
     
 ```
 
-**5. Use custom Api Loading**
-```aidl
-    [basic style in ui] (Deprecated)
-    showApiCustomProgressDialog(App.getAppComponent(), BasePresenter.getInstance(this, new ResourcePresenter(this) {
+**5. Use Api Loading Dialog**
+> [deprecated]
+```java
+    
+    showApiCustomProgressDialog(App.getAppComponent(), BasePresenter.getInstance(this, new ResourcePresenter(this)        {
         @Override
         public void call() {
             getSource();
         }
     }), "Updating...");
-    
-    [Rx - style in presenter]
-    
-    // RXObserver use specific type of view layoutk
+```
+
+> Write in presenter
+```java
+    // RXObserver use specific type of view layout
     // 1. DEFAULT
     // 2. SPINKIT
-   
-    // messageLoading -> loading message and if use messageloaging will enable loading dialog with message
-    ...
+    // write in Presenter layer
+      
     new ResourceDao(this).getSourceRXDAO()
        .subscribe(new RxObserver<ProfileResponseModel>(imv, messageLoading) { ... }
        .setDialogType(RxObserver.DialogTypeEnum.SPINKIT)
-       
-    ...
-    
-    //You can override this layout by use layout resource id R.layout.dialog_coconut_spinkit_loading.xml
-    
+```
+> You can override this layout by use resource id `R.layout.dialog_coconut_spinkit_loading.xml`
+```xml    
     [Layout Default]
     <?xml version="1.0" encoding="utf-8"?>
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -93,40 +110,39 @@
         </LinearLayout>
     
     </LinearLayout>
-    
 ```
 
 **6. Support fragment back stack while back button pressed**
-```aidl
-
-    showFragment(<object of fragment>, <id layout of frame contain fragment>, <use fragment back stack or not>);
+```java
+    showFragment(<OBJECT_OF_FRAGMENT, 
+       <RESOURCE_ID_FOR_PUT_FRAGMENT_IN_PARENT_VIEW>, 
+       <IS _USE_FRAGMENT_BACKSTACK>. );
 ```
 
 **7. Implementation RxTimer**
-```
+```java
     RxTimer.doTimer(long delay, boolean repeat, RxTimer callback)
 ```
 
 **8. Prevent from being Rooted, FakeGPS, shareApp**
-```
+```java
     SecurityUtil.isPackageInstalled(new String[]{"com.xxxx.app"}, getPackageManager());
     SecurityUtil.isRooted();
     SecurityUtil.isMockLocationEnabled(this);
 ```
 
 **9. Handle alert warning for Internet lost connection snackbar**
-- `[Activity / Fragment]`
-```aidl
-    
+> Activity or Fragment
+```java
     // callback if internet lost connection, trigger from "Retry" action
     @Override
     public void handleRetryConnection() {
-        reloadApiProcess()
+        reloadApiProcess() // action in callback
     }
 ```
 
 **10. Support custom OkHTTPClient interceptor**
-```aidl
+```java
     Retrofit retrofit = new Retrofit.Builder()
                 .baseUrl(apiDomain)
                 .addConverterFactory(JacksonConverterFactory.create())
