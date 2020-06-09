@@ -1,5 +1,20 @@
 **1. Use CoconutAlertInternetNoConnectionDialog Dialog , if internet lost connection**
-
+> Change message dialog by replace value
+```xml
+   <string name="coconut_internet_fail_message">Can\'t connect to network</string>
+```
+> or by passing message value
+```java
+   public static void show(String message, final IView iview) {
+        boolean isConnected = SecurityUtil.isNetworkAvailable(iview.getCurrentActivity());
+        if (!isConnected) {
+            CoconutAlertInternetNoConnectionDialog dialog =
+                    new CoconutAlertInternetNoConnectionDialog(message, iview.getCurrentActivity(),
+                            R.style.CoconutDialogFullScreen);
+            dialog.show();
+        }
+    }
+```
 > Just override layout `R.layout.dialog_coconut_alert_internet_noconnection`
 ```xml
 [dialog_coconut_alert_internet_noconnection.xml]
@@ -81,7 +96,7 @@
    />
   ```
 
-**3. Custom timeout http request**
+**3. Custom timeout HTTP Request**
 > App.java
 ```java
     // TIMEOUT_SHORT_INSECOND (default)= 15 Seconds
