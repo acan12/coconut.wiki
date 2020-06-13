@@ -5,14 +5,12 @@
 ```
 > or by passing message value
 ```java
+   ...
    public static void show(String message, final IView iview) {
-        boolean isConnected = SecurityUtil.isNetworkAvailable(iview.getCurrentActivity());
-        if (!isConnected) {
             CoconutAlertInternetNoConnectionDialog dialog =
                     new CoconutAlertInternetNoConnectionDialog(message, iview.getCurrentActivity(),
                             R.style.CoconutDialogFullScreen);
             dialog.show();
-        }
     }
 ```
 > Just override layout `R.layout.dialog_coconut_alert_internet_noconnection`
@@ -69,6 +67,14 @@
 
 </LinearLayout>
 ```
+```java
+  <Object RxObserver>.setEnableCoconutAlertConnection(true) // true, if want to show Alert Connection Popup
+```
+as default will linked with CoconutAlertInternetConnection 
+If want to direct call the popup, you just use 
+```java
+   CoconutAlertInternetConnection.show(getResources().getString(R.string.coconut_internet_fail_message), iview)
+```
 
 **2. Using custom font**
 
@@ -97,21 +103,7 @@
   ```
 
 **3. Custom timeout HTTP Request**
-> App.java
-```java
-    // TIMEOUT_SHORT_INSECOND (default)= 15 Seconds
-    // TIMEOUT_LONG_INSECOND = 120 Seconds
-   synchronized private static ApiService initApiDomain() {
-        return (ApiService) getInstance()
-                .setupApiDomain(IConfig.API_BASE_URL, App.getAppComponent(),
-                        ApiService.class,
-                        true, // allowUntrusted
-                        app.beelabs.com.codebase.IConfig.TIMEOUT_SHORT_INSECOND, // timeout
-                        BuildConfig.IS_DEBUG,  // activate logging track 
-                        true // enableEncryptedRSA );
 
-    }
-```
 
 **4. Color resources loading dialog layout**
 > styles.xml
