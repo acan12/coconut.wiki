@@ -126,7 +126,7 @@ If want to direct call the popup, you just use
     }), "Updating...");
 ```
 
-> Write codes
+> [Recomendation]
 ```java
     ////// [UI]
     new ResourcePresenter(this).getSourceRX("Ambil Data", RxObserver.DialogTypeEnum.SPINKIT);
