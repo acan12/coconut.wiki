@@ -106,9 +106,9 @@ If want to direct call the popup, you just use
    ```java
    // Api.java
    (ApiService) getInstance()
-   .setupApi(App.getAppComponent(), ApiService.class, true,
-    app.beelabs.com.codebase.IConfig.TIMEOUT_SHORT_INSECOND, 
-    BuildConfig.IS_DEBUG);
+       .setupApi(App.getAppComponent(), ApiService.class, true,
+       app.beelabs.com.codebase.IConfig.TIMEOUT_SHORT_INSECOND, 
+       BuildConfig.IS_DEBUG);
    ```
 
 **4. Color resources loading dialog layout**
