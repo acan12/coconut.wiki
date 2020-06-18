@@ -103,7 +103,9 @@ If want to direct call the popup, you just use
   ```
 
 **3. Custom timeout HTTP Request**
-
+   ```java
+   // Api.java
+   (ApiService) getInstance().setupApi(App.getAppComponent(), ApiService.class, true, app.beelabs.com.codebase.IConfig.TIMEOUT_SHORT_INSECOND, BuildConfig.IS_DEBUG);
 
 **4. Color resources loading dialog layout**
 > styles.xml
