@@ -13,10 +13,10 @@
             dialog.show();
     }
 ```
-> Just override layout `R.layout.dialog_coconut_alert_internet_noconnection`
-  in xml layout must have: 
-  * _R.id.coconut_message_ 
-  * _R.id.coconut_btn_retry_
+> Just override layout `R.layout.dialog_coconut_alert_internet_noconnection`, 
+  in xml layout must have : 
+  * **coconut_message**
+  * **coconut_btn_retry**
 
 ```xml
 [[ dialog_coconut_lost_connection_internet.xml ]]
@@ -73,7 +73,7 @@
 ```java
   <Object RxObserver>.setEnableCoconutAlertConnection(true) // true, if want to show **Lost Connection Internet Dialog**
 ```
-as default will linked with CoconutAlertInternetConnection 
+as default will be linked with CoconutLostConnectionInternet
 If want to direct call the popup, you just use 
 ```java
    CoconutAlertInternetConnection.show(getResources().getString(R.string.coconut_internet_fail_message), iview)
