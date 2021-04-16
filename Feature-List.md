@@ -14,6 +14,10 @@
     }
 ```
 > Just override layout `R.layout.dialog_coconut_alert_internet_noconnection`
+  in xml layout must have: 
+  * _R.id.coconut_message_ 
+  * _R.id.coconut_btn_retry_
+
 ```xml
 [[ dialog_coconut_lost_connection_internet.xml ]]
 
@@ -67,7 +71,6 @@
 </LinearLayout>
 ```
 ```java
-  in xml layout must have -> _R.id.coconut_message_ , _R.id.coconut_btn_retry_
   <Object RxObserver>.setEnableCoconutAlertConnection(true) // true, if want to show **Lost Connection Internet Dialog**
 ```
 as default will linked with CoconutAlertInternetConnection 
