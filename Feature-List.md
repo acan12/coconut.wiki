@@ -15,7 +15,7 @@
 ```
 > Just override layout `R.layout.dialog_coconut_alert_internet_noconnection`
 ```xml
-[dialog_coconut_alert_internet_noconnection.xml]
+[[ dialog_coconut_lost_connection_internet.xml ]]
 
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -30,7 +30,6 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:paddingTop="100dp"
-
         android:paddingRight="50dp"
         android:paddingLeft="50dp"
         android:orientation="vertical"
@@ -44,7 +43,7 @@
             android:layout_centerHorizontal="true" />
 
         <TextView
-            android:id="@+id/coconut_spinkit_message"
+            android:id="@+id/coconut_message"  // this id component name must have
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
@@ -53,7 +52,7 @@
             android:textColor="@color/color_red" />
 
         <Button
-            android:id="@+id/close_dialog"
+            android:id="@+id/coconut_btn_retry" // this id component name must have
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Reconnect Again"
@@ -68,7 +67,7 @@
 </LinearLayout>
 ```
 ```java
-  <Object RxObserver>.setEnableCoconutAlertConnection(true) // true, if want to show Alert Connection Popup
+  <Object RxObserver>.setEnableCoconutAlertConnection(true) // true, if want to show **Lost Connection Internet Dialog**
 ```
 as default will linked with CoconutAlertInternetConnection 
 If want to direct call the popup, you just use 
