@@ -67,6 +67,7 @@
 </LinearLayout>
 ```
 ```java
+  in xml layout must have -> _R.id.coconut_message_ , _R.id.coconut_btn_retry_
   <Object RxObserver>.setEnableCoconutAlertConnection(true) // true, if want to show **Lost Connection Internet Dialog**
 ```
 as default will linked with CoconutAlertInternetConnection 
