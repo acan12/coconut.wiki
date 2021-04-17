@@ -17,6 +17,7 @@
   in xml layout must have : 
   * **coconut_message**
   * **coconut_btn_retry**
+  * **please override @string/no_connection_message in string xml**
 
 ```xml
 [[ dialog_coconut_lost_connection_internet.xml ]]
