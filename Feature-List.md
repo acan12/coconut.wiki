@@ -1,4 +1,4 @@
-**1. Use CoconutAlertInternetNoConnectionDialog Dialog , if internet lost connection**
+**1. Use CoconutLostConnectionInternetDialog Dialog , if internet lost connection**
 > Change message dialog by replace value
 ```xml
    <string name="coconut_internet_fail_message">Can\'t connect to network</string>
@@ -225,3 +225,5 @@ If want to direct call the popup, you just use
 
     }
 ```
+**11. Change style color for status bar**
+setupStatusBarStyle(<INT Color>, <Use light or not>, <context>);
