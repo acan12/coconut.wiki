@@ -1,5 +1,4 @@
 **1. Use CoconutAlertNoConnectionDialog , handle for if no connection and retry**
-> Change message dialog by replace value
 
 > Just override layout `R.layout.dialog_coconut_alert_no_connection`, 
   in xml layout , existinct component can be override on your app : 
