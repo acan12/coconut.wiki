@@ -199,5 +199,3 @@
                 );
    }
 ```
-**10. Change style color for status bar**
-setupStatusBarStyle(<INT Color>, <Use light or not>, <context>);
