@@ -1,3 +1,5 @@
+Coconut 2.3.0-rc.8
+
 **1. Use CoconutAlertNoConnectionDialog , handle for if no connection and retry**
 
 > Just override layout `R.layout.dialog_coconut_alert_no_connection`.
