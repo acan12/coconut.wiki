@@ -1,7 +1,7 @@
 **1. Use CoconutAlertNoConnectionDialog , handle for if no connection and retry**
 
-> Just override layout `R.layout.dialog_coconut_alert_no_connection`, 
-  in xml layout , existinct component can be override on your app : 
+> Just override layout `R.layout.dialog_coconut_alert_no_connection`.
+  In xml layout , existinct component can be override on your app : 
   * **coconut_image** (ImageView)
   * **coconut_message** (TextView)
   * **coconut_full_message** (TextView)
