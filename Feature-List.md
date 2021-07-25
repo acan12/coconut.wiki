@@ -1,28 +1,15 @@
-**1. Use CoconutLostConnectionInternetDialog Dialog , if internet lost connection**
+**1. Use CoconutAlertNoConnectionDialog , handle for if no connection and retry **
 > Change message dialog by replace value
-```xml
-   <string name="coconut_internet_fail_message">Can\'t connect to network</string>
-```
-> or by passing message value
-```java
-   ...
-   public static void show(String message, final IView iview) {
-            CoconutAlertInternetNoConnectionDialog dialog =
-                    new CoconutAlertInternetNoConnectionDialog(message, iview.getCurrentActivity(),
-                            R.style.CoconutDialogFullScreen);
-            dialog.show();
-    }
-```
+
 > Just override layout `R.layout.dialog_coconut_alert_no_connection`, 
-  in xml layout , existed component can be override in your app: 
+  in xml layout , existinct component can be override on your app : 
   * **coconut_image** (ImageView)
   * **coconut_message** (TextView)
   * **coconut_full_message** (TextView)
   * **coconut_btn_reconnect** (Button)
-  * **please override @string/no_connection_message in string xml**
 
 ```xml
-[[ dialog_coconut_alert_connection.xml ]]
+<!-- dialog_coconut_alert_connection.xml, please override layout below as custom layout you expect -->
 
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -66,6 +53,7 @@
         android:textSize="14sp" />
 
 
+    <!-- The button action will retry behaviour from your current activity in any section in your App -->
     <Button
         android:id="@+id/coconut_btn_reconnect"
         android:layout_width="300dp"
