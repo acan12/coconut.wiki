@@ -13,72 +13,77 @@
             dialog.show();
     }
 ```
-> Just override layout `R.layout.dialog_coconut_alert_internet_noconnection`, 
-  in xml layout must have : 
-  * **coconut_message**
-  * **coconut_btn_retry**
+> Just override layout `R.layout.dialog_coconut_alert_no_connection`, 
+  in xml layout , existed component can be override in your app: 
+  * **coconut_image** (ImageView)
+  * **coconut_message** (TextView)
+  * **coconut_full_message** (TextView)
+  * **coconut_btn_reconnect** (Button)
   * **please override @string/no_connection_message in string xml**
 
 ```xml
-[[ dialog_coconut_lost_connection_internet.xml ]]
+[[ dialog_coconut_alert_connection.xml ]]
 
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:gravity="center"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@color/color_white">
 
-    <LinearLayout
+    <ImageView
+        android:id="@+id/coconut_image"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:paddingTop="100dp"
-        android:paddingRight="50dp"
-        android:paddingLeft="50dp"
-        android:orientation="vertical"
-        android:background="@drawable/rounded_white_bg">
+        android:layout_centerInParent="true"
+        android:layout_above="@+id/coconut_message"
+        android:src="@drawable/no_wifi_image" />
 
-        <app.beelabs.com.codebase.component.spinkit.CoconutSpinKitView
-            style="@style/SpinKitView.CubeGrid"
-            android:layout_width="wrap_content"
-            android:layout_height="50dp"
-            app:SpinKit_Color="@color/color_red"
-            android:layout_centerHorizontal="true" />
+    <TextView
+        android:id="@+id/coconut_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="22dp"
+        android:layout_centerInParent="true"
+        android:text="@string/coconut_internet_fail_message"
+        android:textColor="@color/color_black"
+        android:textSize="16sp"
+        android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/coconut_message"  // this id component name must have
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:layout_centerHorizontal="true"
-            android:text="@string/coconut_internet_fail_message"
-            android:textColor="@color/color_red" />
+    <TextView
+        android:id="@+id/coconut_full_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/coconut_message"
+        android:layout_centerHorizontal="true"
+        android:layout_marginHorizontal="30dp"
+        android:layout_marginTop="8dp"
+        android:gravity="center_horizontal"
+        android:text="@string/coconut_internet_fail_full_message"
+        android:textAlignment="center"
+        android:textColor="@color/color_black"
+        android:textSize="14sp" />
 
-        <Button
-            android:id="@+id/coconut_btn_retry" // this id component name must have
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Reconnect Again"
-            android:drawablePadding="5dp"
-            android:textAllCaps="false"
-            android:layout_marginTop="50dp"
-            android:padding="20dp"
-            android:textColor="#8c8c8c"
-            android:background="@android:color/transparent" />
-    </LinearLayout>
 
-</LinearLayout>
+    <Button
+        android:id="@+id/coconut_btn_reconnect"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/coconut_full_message"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/rounded_button_blue"
+        android:drawablePadding="5dp"
+        android:padding="20dp"
+        android:text="@string/btn_reconnection_text"
+        android:textAllCaps="false"
+        android:textColor="@color/color_white" />
+
+
+</RelativeLayout>
 ```
-```java
-  <Object RxObserver>.setEnableCoconutAlertConnection(true) // true, if want to show **Lost Connection Internet Dialog**
-```
-as default will be linked with CoconutLostConnectionInternet
-If want to direct call the popup, you just use 
-```java
-   CoconutAlertInternetConnection.show(getResources().getString(R.string.coconut_internet_fail_message), iview)
-```
+![ss_alert_no_connection_dialog](https://user-images.githubusercontent.com/39822/126903738-0b49c46b-3e2a-4930-93a9-f8052531dd98.png)
 
 **2. Using custom font**
 
