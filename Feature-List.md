@@ -119,17 +119,7 @@
 ```
 
 **5. Use Api Loading Dialog**
-> [deprecated]
-```java
-    showApiCustomProgressDialog(App.getAppComponent(), BasePresenter.getInstance(this, new ResourcePresenter(this)           {
-        @Override
-        public void call() {
-            getSource();
-        }
-    }), "Updating...");
-```
 
-> [Recomendation]
 ```java
     ////// [UI]
     new ResourcePresenter(this).getSourceRX("Ambil Data", RxObserver.DialogTypeEnum.SPINKIT);
@@ -196,17 +186,7 @@
     SecurityUtil.isMockLocationEnabled(this);
 ```
 
-**9. Handle alert warning for Internet lost connection snackbar**
-> Activity or Fragment
-```java
-    // callback if internet lost connection, trigger from "Retry" action
-    @Override
-    public void handleRetryConnection() {
-        reloadApiProcess() // action in callback
-    }
-```
-
-**10. Support custom OkHTTPClient interceptor**
+**9. Support custom OkHTTPClient interceptor**
 ```java
    synchronized private static ApiService initApiDomain() {
         return (ApiService) getInstance()
@@ -214,10 +194,10 @@
                         ApiService.class,
                         true,
                         app.beelabs.com.codebase.IConfig.TIMEOUT_SHORT_INSECOND, BuildConfig.IS_DEBUG,
-                        new Interceptor[]{
-                                new RSAInterceptor()});
-
-    }
+                        new Interceptor[]{ new RSAInterceptor()}, // interceptor preload
+                        new Interceptor[]{ new RSAInterceptor()}  // network interceptor postload
+                );
+   }
 ```
-**11. Change style color for status bar**
+**10. Change style color for status bar**
 setupStatusBarStyle(<INT Color>, <Use light or not>, <context>);
