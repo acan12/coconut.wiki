@@ -74,19 +74,20 @@
 
 **2. Using custom font**
 
-* Put your font assets files under `assets/fonts`
+* Put your font assets files under `res/font`
 * Setup default font:
-  ```java
-  [App.java]
-    setupDefaultFont("fonts/<YOUR_FONT_FILENAME_WITH_EXTENTION>");
-  ```
-    
-* In styles.xml:
   ```xml
-  <style name="CustomFontType" parent="android:TextAppearance">
+  [styles.xml]
+  <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+        ...
+        <item name="android:fontFamily">@font/custom_font</item>
+  </style>
 
-      <!-- Custom Attribute -->
-      <item name="fontPath">fonts/custom_font.ttf</item>
+
+  <style name="YourCustomFontType" parent="android:TextAppearance">
+
+      <item name="android:fontFamily">@font/another_custom_font</item>
   </style>
   ```
         
@@ -94,7 +95,7 @@
   ```xml
   <TextView
     ...
-    android:textAppearance="@style/CustomFontType"
+    android:textAppearance="@style/YourCustomFontType"
    />
   ```
 
