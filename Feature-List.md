@@ -10,7 +10,7 @@ Coconut 2.3.0-rc.8
   * **coconut_btn_reconnect** (Button)
 
 ```xml
-<!-- dialog_coconut_alert_connection.xml, please override layout below as custom layout you expect -->
+<!-- dialog_coconut_alert_no_connection.xml, please override layout below as custom layout you expect -->
 
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
